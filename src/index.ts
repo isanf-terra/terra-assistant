@@ -133,12 +133,19 @@ app.command('/summarize', async ({ command, ack, say, client }) => {
 
 app.message(async ({ message, say }) => {
     const msg = message as any;
+    console.log(`[DEBUG] Received message in channel ${msg.channel} from ${msg.user}: "${msg.text?.substring(0, 20)}..."`);
 
     // Ignore bot messages
-    if (msg.bot_id) return;
+    if (msg.bot_id) {
+        console.log(`[DEBUG] Ignoring bot message`);
+        return;
+    }
 
     // Check if bridge is active in this channel
-    if (!bridgeChannels.has(msg.channel)) return;
+    if (!bridgeChannels.has(msg.channel)) {
+        console.log(`[DEBUG] Bridge not active for channel ${msg.channel}. Active channels: ${Array.from(bridgeChannels).join(', ')}`);
+        return;
+    }
 
     // Check if user is a CS user
     const isCS = await isCSUser(msg.user, app.client);

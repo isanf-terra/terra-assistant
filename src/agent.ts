@@ -16,13 +16,16 @@ export class TerraAgent {
     private genAI: GoogleGenerativeAI;
     private model: any;
 
-    constructor() {
+    constructor(modelName?: string) {
         const apiKey = process.env.GEMINI_API_KEY;
         if (!apiKey) {
             console.warn('[TerraAgent] GEMINI_API_KEY is missing. AI features will fail.');
         }
         this.genAI = new GoogleGenerativeAI(apiKey || '');
-        this.model = this.genAI.getGenerativeModel({ model: MODEL_NAME });
+
+        // Use provided model, or env var, or valid default
+        const targetModel = modelName || process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+        this.model = this.genAI.getGenerativeModel({ model: targetModel });
     }
 
     /**
