@@ -15,6 +15,46 @@ const app = new App({
 // State
 const bridgeChannels = new Set<string>();
 
+// Cache for user titles (TTL: 1 hour)
+interface CachedUser {
+    title: string;
+    timestamp: number;
+}
+const userTitleCache = new Map<string, CachedUser>();
+const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+
+/**
+ * Checks if a user is a CS user based on their Slack profile title.
+ * Caches the result to avoid simple API rate limits.
+ */
+async function isCSUser(userId: string, client: any): Promise<boolean> {
+    const now = Date.now();
+    const cached = userTitleCache.get(userId);
+
+    // Return cached value if valid
+    if (cached && (now - cached.timestamp < CACHE_TTL_MS)) {
+        return cached.title.toLowerCase().includes('cs');
+    }
+
+    try {
+        // Fetch user info from Slack
+        const userInfo = await client.users.info({ user: userId });
+        const userTitle = userInfo.user?.profile?.title || "";
+
+        // Update cache
+        userTitleCache.set(userId, {
+            title: userTitle,
+            timestamp: now
+        });
+
+        return userTitle.toLowerCase().includes('cs');
+    } catch (error) {
+        console.error(`Error fetching user info for ${userId}:`, error);
+        // Default to false on error to be safe (or true if we want to default allow, but req says restrict)
+        return false;
+    }
+}
+
 // ============================================
 // Slash Commands
 // ============================================
@@ -99,6 +139,15 @@ app.message(async ({ message, say }) => {
 
     // Check if bridge is active in this channel
     if (!bridgeChannels.has(msg.channel)) return;
+
+    // Check if user is a CS user
+    const isCS = await isCSUser(msg.user, app.client);
+    if (!isCS) {
+        // Get the title for logging purposes (might check cache again or just log 'non-cs')
+        const cached = userTitleCache.get(msg.user);
+        console.log(`Skipping translation for user ${msg.user} - title: ${cached?.title || 'Unknown'}`);
+        return;
+    }
 
     // NOISE CONTROL:
     // 1. Ignore short messages (e.g. "ok", "done", "wait")
