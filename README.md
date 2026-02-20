@@ -36,14 +36,14 @@ Built with Slack Bolt and Google Gemini 1.5 Flash.
 
 ## Features
 
-### 🌉 Bridge Mode (Auto-Translation)
--   **Turn On**: `/bridge on`
--   **Turn Off**: `/bridge off`
--   **Usage**: Once on, any message in the channel is auto-translated (JA <-> EN) and reposted by the bot with a flag (🇯🇵/🇺🇸).
+### @Mention Translation (Primary)
+-   Mention the bot and ask for translation directly.
+-   Example: `@Terra Assistant tolong translate ini: 施工会社より...`
+-   Bot replies in thread with translated output (🇯🇵/🇺🇸).
 
-### 🔄 Instant Translation
+### 🔄 Instant Translation (Slash Command)
 -   Command: `/translate <text>`
--   Usage: Quickly translate any text without enabling bridge mode.
+-   Usage: Quick manual translation when needed.
 
 ### 📝 Thread Summarization
 -   Command: `/summarize` (in a thread)
@@ -53,3 +53,6 @@ Built with Slack Bolt and Google Gemini 1.5 Flash.
 -   Node.js & TypeScript
 -   @slack/bolt (Socket Mode)
 -   Google Gemini 1.5 Flash (via @google/generative-ai)
+
+## Mac Mini Migration
+-   Use the runbook: `docs/MAC_MINI_MIGRATION.md`

@@ -7,10 +7,6 @@ features:
     display_name: Terra Assistant
     always_online: true
   slash_commands:
-    - command: /bridge
-      description: Toggle auto-translation (English <-> Japanese)
-      usage_hint: "[on|off]"
-      should_escape: false
     - command: /translate
       description: Translate specific text immediately
       usage_hint: "<text>"
@@ -29,8 +25,6 @@ oauth_config:
 settings:
   event_subscriptions:
     bot_events:
-      - message.channels
-      - message.groups
       - app_mention
   interactivity:
     is_enabled: true

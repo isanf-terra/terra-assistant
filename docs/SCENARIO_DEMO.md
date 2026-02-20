@@ -4,7 +4,7 @@ This demo simulates how **Terra Assistant** handles the incident from your scree
 
 ## 1. The Incident Begins (Slack Thread)
 
-**Context:** `#charger-ops` channel. `Logic: /bridge on` is active.
+**Context:** `#charger-ops` channel. Mention-based translation is used (`@Terra Assistant tolong translate ini: ...`).
 
 **Risa Chiba (Business):** :jp:
 > 施工会社より、以下1基がコールバックエラーになってしまい試験が進められないとのお問い合わせいただいております。
